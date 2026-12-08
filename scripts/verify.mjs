@@ -34,13 +34,21 @@ for(const project of projectIds){
   assert.ok(html.includes('id="project-'+project+'"'),"Missing real project: "+project);
   assert.ok(html.includes('href="#project-'+project+'"'),"Missing deep link: "+project);
 }
-assert.equal((html.match(/class="side-link"/g)||[]).length,3,"Exactly 3 compact hobby links");
+assert.equal((html.match(/class="side-link"/g)||[]).length,4,"Exactly 4 personal project cards");
 
 const heroText=(html.match(/<p class="hero-description">([\s\S]*?)<\/p>/)||[])[1]||"";
 assert.ok(heroText.includes("API 개발부터 레거시 개선, 데이터 연동, 시스템 운영 등"),"Updated hero summary is missing");
 assert.ok(!heroText.includes("시스템 운영과 인프라 구성"),"Previous hero wording must be removed");
 assert.ok(html.includes('class="ai-development-note"'),"Side projects must explain AI-assisted development");
 assert.ok(html.includes("AI 개발 도구 Codex"),"Codex must be named in the side-project introduction");
+assert.ok(html.includes('href="https://agf-2026-field-guide.sengyb.chatgpt.site/"'),"AGF2026 GUIDE must link to the verified HTTPS site");
+assert.ok(html.includes("AGF2026 GUIDE"),"AGF side project title missing");
+assert.ok(html.includes("AGF 부스·굿즈·참여 이벤트·스테이지 현장 가이드"),"AGF scope description missing");
+assert.ok(html.includes('src="https://agf-2026-field-guide.sengyb.chatgpt.site/assets/shaya-logo.png"'),"AGF must display its own Shaya logo");
+assert.ok(html.includes('class="side-letter side-agf"'),"AGF icon container missing");
+assert.ok(html.indexOf('id="side"')<html.indexOf("AGF2026 GUIDE"),"AGF must remain a side project");
+assert.match(files["assets/site.css"],/\.side-list\s*\{\s*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+
 assert.ok(html.includes("Codex와 함께 코드를 작성·개선"),"AI assistance must describe a concrete development workflow");
 assert.ok(html.includes("직접 검증·운영"),"Human oversight and production operation must be clear");
 assert.ok(html.indexOf('id="side"')<html.indexOf('class="ai-development-note"') &&

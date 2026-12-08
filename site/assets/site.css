@@ -782,3 +782,15 @@ body {font-size:16px;line-height:1.82}
   .ai-development-note>p{font-size:14px}
   .ai-development-steps{font-size:12px}
 }
+
+/* Four personal projects: keep the existing card language in an even 2 × 2 grid. */
+.side-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.side-link{height:100%}
+.side-letter.side-agf{background:var(--panel)}
+@media(max-width:870px){
+  .side-list{grid-template-columns:minmax(0,1fr)}
+}

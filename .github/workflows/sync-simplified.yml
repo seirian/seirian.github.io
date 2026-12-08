@@ -7,6 +7,12 @@ on:
       - 'site/index.html'
       - 'scripts/sync_simplified.py'
       - '.github/workflows/sync-simplified.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'site/index.html'
+      - 'scripts/sync_simplified.py'
+      - '.github/workflows/sync-simplified.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +23,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout candidate main source
+        uses: actions/checkout@v4
+        with:
+          path: main-source
+          persist-credentials: false
+      - name: Checkout current simplified review
+        uses: actions/checkout@v4
+        with:
+          ref: review/simplified
+          path: review-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate safe synchronization without remote mutations
+        run: |
+          python -m py_compile main-source/scripts/sync_simplified.py
+          python main-source/scripts/sync_simplified.py             --main main-source/site/index.html             --review review-source/preview/editorial/index.html
+          python main-source/scripts/sync_simplified.py             --main main-source/site/index.html             --review review-source/preview/editorial/index.html --check
   sync:
     if: github.repository == 'seirian/seirian.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

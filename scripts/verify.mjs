@@ -131,10 +131,42 @@ const simpleNav = navLinks(simple, /<nav aria-label="주요 메뉴">([\s\S]*?)<\
 assert.equal(simpleNav.length, 6, "The shared menu must have six section links");
 assert.deepEqual(navLinks(html, /<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/), simpleNav);
 assert.deepEqual(navLinks(html, /<nav class="mobile-nav"[^>]*>([\s\S]*?)<\/nav>/), simpleNav);
+
+function sideCards(page) {
+  const section = page.match(/<section\b[^>]*\bid="side"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section, "Missing side-project section");
+  return [...section.matchAll(/<a\b(?=[^>]*\bclass="side-link")([^>]*)>([\s\S]*?)<\/a>/g)].map(([, attrs, body]) => {
+    const href = attrs.match(/\bhref="([^"]+)"/)?.[1];
+    const title = body.match(/<h3>([^<]+)<\/h3>/)?.[1];
+    const description = body.match(/<p>([^<]+)<\/p>/)?.[1];
+    const logo = body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+    assert.ok(href && title && description && logo, "Incomplete side-project card: " + (title || href));
+    return { href, title, description, logo };
+  });
+}
+const mainCards = sideCards(html);
+const simpleCards = sideCards(simple);
+const destinations = cards => cards.map(({ title, href }) => [title, href]);
+assert.deepEqual(destinations(simpleCards), destinations(mainCards), "Both views must list the same side projects and destinations in order");
+const mainAgf = mainCards.find(card => card.title === "AGF2026 GUIDE");
+const simpleAgf = simpleCards.find(card => card.title === "AGF2026 GUIDE");
+assert.ok(mainAgf && simpleAgf, "AGF2026 GUIDE must appear in both side-project sections");
+assert.equal(simpleAgf.description, mainAgf.description, "Both AGF cards must use the same description");
+assert.equal(simpleAgf.logo, "../assets/agf-guide.png", "The simplified AGF card must use its local logo");
+
 assert.equal((simple.match(/class="project-row"/g) || []).length, projectIds.length);
 for (const project of projectIds) {
   assert.ok(simple.includes('id="project-' + project + '"'), "Missing simplified project: " + project);
 }
+function workFields(page, pattern) {
+  const values = [...page.matchAll(pattern)].map(([, value]) => value);
+  assert.equal(values.length, projectIds.length, "Every work project must expose its shared field");
+  return values;
+}
+assert.deepEqual(workFields(simple, /<a class="title-link"[^>]*>([^<]+)<\/a>/g),
+  workFields(html, /<div class="project-top">[^\n]*?<\/div>\s*<h3>([^<]+)<\/h3>/g), "Work project titles differ between views");
+assert.deepEqual(workFields(simple, /<div class="project-meta">\s*<p>([^<]+)<\/p>/g),
+  workFields(html, /<p class="project-period">([^<]+)<\/p>/g), "Work project dates differ between views");
 assert.match(simple,/<link rel="canonical" href="https:\/\/yeop\.net\/simple\/">/);
 assert.doesNotMatch(simple, /noindex|yeop-portfolio-review/);
 const simpleOg = "https://yeop.net/_portfolio_releases/__PORTFOLIO_RELEASE__/assets/simple-profile.jpg";

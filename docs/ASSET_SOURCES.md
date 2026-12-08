@@ -19,6 +19,7 @@
 - MIR: actual site image, `https://mir.yeop.net/_yeop_releases/r20261012011635_6696928e/icon_img.png`
 - ISEGYE: actual project favicon asset, `https://raw.githubusercontent.com/seirian/isegye-idol-fansite/main/assets/favicon.svg`
 - Subradar: actual site-served favicon, `https://subculture-radar-kr-sy.sengyb.chatgpt.site/favicon.svg`
+- AGF2026 GUIDE uses the guide's Shaya logo at `https://agf-2026-field-guide.sengyb.chatgpt.site/assets/shaya-logo.png`. The public simplified page serves a 96×96 copy from `site/assets/agf-guide.png` for its 48×48 project icon.
 - Side-project link for ISEGYE is the owner's production domain `https://isegye-idol.kr/`, not the GitHub source repository. Its health is independent of portfolio deployment.
 
 ## Career duration

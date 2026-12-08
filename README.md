@@ -31,6 +31,10 @@
 
 ## 원본 콘텐츠
 
+기본 버전(`site/index.html`)과 상단 버튼으로 연결되는 공개 간소화 버전(`site/simple/index.html`, https://yeop.net/simple/)은 같은 릴리스로 배포합니다. 프로젝트 추가·삭제, 링크 변경, 소개·경력·연락처 같은 공통 정보 수정은 두 파일에 같은 PR로 반영하고 `npm run verify`로 확인합니다. 각 버전의 레이아웃과 요약 방식은 유지합니다.
+
+편집형 백업은 `review/simplified` 브랜치의 `preview/editorial/index.html`입니다. 기본 버전의 공통 콘텐츠가 바뀌면 기존 동기화 작업이 백업의 관리 구간을 갱신합니다. 관리 구간 밖의 공통 정보도 바뀌면 해당 백업을 함께 수정합니다. 2026-12-08에 AGF2026 GUIDE를 반영한 백업 상태는 `backup/editorial-agf-20261208`에 보관했습니다.
+
 - Notion 포트폴리오: https://yeops.notion.site/Portfolio-a13980c2a70b4f1f9e32e2f1b80fc193
 - Notion 원본의 이력과 프로젝트 데이터 확인 전에는 경력·실적 정보를 추측해서 기재하지 않습니다.
 

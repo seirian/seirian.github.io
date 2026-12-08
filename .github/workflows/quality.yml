@@ -43,7 +43,7 @@ jobs:
           expected.update({
             'simple/index.html','assets/simple.css','assets/simple.js',
             'assets/simple-profile.jpg','assets/portfolio-sans.woff2','assets/font-license.txt',
-            'assets/mir.png','assets/isegye-idol.svg','assets/subradar.svg',
+            'assets/mir.png','assets/isegye-idol.svg','assets/subradar.svg','assets/agf-guide.png',
           })
           assert files == expected,(files,expected)
           assert b'data-site="yeop-portfolio-v4"' in Path('dist/index.html').read_bytes()
